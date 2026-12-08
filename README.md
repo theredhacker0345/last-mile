@@ -18,9 +18,9 @@ Built for the **[BuildGood Ramadan Buildathon 2026](https://portal.buildgood.dev
 
 ### Watch Last Mile in action
 
-[![Watch the 10-second Last Mile explainer](docs/last-mile-explainer.gif)](https://github.com/theredhacker0345/last-mile/blob/main/docs/last-mile-explainer.mp4)
+[![Watch the 10-second Last Mile explainer](docs/last-mile-explainer.gif)](https://raw.githubusercontent.com/theredhacker0345/last-mile/refs/heads/main/docs/last-mile-explainer.mp4)
 
-*The preview loops in the README. Select it to open the full-resolution MP4.*
+*The preview loops in the README. Select it to download the 720p MP4.*
 
 </div>
 

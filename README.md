@@ -18,6 +18,8 @@ Built for the **[BuildGood Ramadan Buildathon 2026](https://portal.buildgood.dev
 
 ![Last Mile Rescue Loop Animation](docs/last-mile-animation.svg)
 
+*Live rescue loop: a campaign stalled at 90.5% ($380 gap) splits into $20 squad seats and crosses 100% Unlocked with a verified PayGood receipt.*
+
 </div>
 
 ---
@@ -38,9 +40,17 @@ Last Mile is a rescue desk that does three things:
 
 When the bar crosses 100%, the funds unlock and the campaign gets a shareable **Rescued** certificate.
 
+### Rescue Radar
+
 ![Rescue Radar](docs/screenshots/rescue-radar.jpg)
 
+*Rescue Radar (`/`): ranks All-or-Nothing campaigns stuck between 75% and 95% funded by urgency, remaining gap, and seat split, with live sponsor API status pills.*
+
+### Squad Close Room
+
 ![Rescue Room](docs/screenshots/rescue-room.jpg)
+
+*Squad Close Room (`/rescue/:id`): precision deadline countdown, 100% unlock progress rail, interactive squad seat grid, live du'a activity feed, and Judge Demo Controls.*
 
 ## How it works
 

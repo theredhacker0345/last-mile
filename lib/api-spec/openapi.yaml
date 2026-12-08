@@ -1,0 +1,785 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Last Mile — Ramadan All-or-Nothing Campaign Rescue API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: radar
+    description: Rescue Radar and impact metrics
+  - name: campaigns
+    description: Campaign squad rooms, claims, and receipts
+  - name: zakat
+    description: Qaf API Zakat eligibility proof
+  - name: pool
+    description: PayGood Rescue Pool sponsorship
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /radar:
+    get:
+      operationId: getRescueRadar
+      tags: [radar]
+      summary: Get urgency-ranked near-goal campaigns and live impact metrics
+      responses:
+        "200":
+          description: Rescue radar payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RescueRadarResponse"
+
+  /campaigns/{id}:
+    get:
+      operationId: getCampaignDetail
+      tags: [campaigns]
+      summary: Get full campaign detail, squad seat grid, and live activity feed
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Campaign detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignDetail"
+        "404":
+          description: Campaign not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /campaigns/{id}/claim:
+    post:
+      operationId: claimSquadSeats
+      tags: [campaigns]
+      summary: Claim 1 to 5 open squad seats via PayGood Sandbox or self-reported LaunchGood pledge
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClaimSeatsInput"
+      responses:
+        "200":
+          description: Seats claimed successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimResult"
+        "400":
+          description: Invalid seat selection or campaign already rescued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Campaign not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /campaigns/{id}/solo-finish:
+    post:
+      operationId: soloFinishCampaign
+      tags: [campaigns]
+      summary: Close the entire remaining funding gap in one Solo Finisher rescue
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SoloFinishInput"
+      responses:
+        "200":
+          description: Campaign solo finished and rescued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimResult"
+        "400":
+          description: Campaign already rescued or invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Campaign not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /campaigns/{id}/zakat-proof:
+    get:
+      operationId: getZakatProof
+      tags: [zakat]
+      summary: Retrieve Qaf API Zakat eligibility citations or citation-safe fallback summary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Zakat eligibility proof
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ZakatProofResponse"
+        "404":
+          description: Campaign not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /campaigns/{id}/demo-action:
+    post:
+      operationId: runJudgeDemoAction
+      tags: [campaigns]
+      summary: Judge Demo Controls (+1 Friend Claim, Fill to 95%, Reset Campaign)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JudgeDemoActionInput"
+      responses:
+        "200":
+          description: Updated campaign detail after demo action
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignDetail"
+        "400":
+          description: Invalid demo action
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Campaign not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /campaigns/{id}/receipt:
+    get:
+      operationId: getCampaignReceipt
+      tags: [campaigns]
+      summary: Get 100% unlocked celebration data, PayGood receipt, and Squad Finisher summary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Celebration and receipt payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RescuedCelebrationData"
+        "404":
+          description: Campaign or receipt not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /rescue-pool/sponsor:
+    post:
+      operationId: sponsorRescuePool
+      tags: [pool]
+      summary: Sponsor the Last Mile Rescue Pool via PayGood Sandbox
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RescuePoolSponsorInput"
+      responses:
+        "200":
+          description: Rescue pool sponsorship receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayGoodReceipt"
+        "400":
+          description: Invalid sponsorship amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /paygood/checkout:
+    post:
+      operationId: paygoodCheckout
+      tags: [pool]
+      summary: Server-side PayGood Sandbox checkout (customer -> payment instrument -> payment)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayGoodCheckoutInput"
+      responses:
+        "200":
+          description: PayGood Sandbox checkout receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayGoodReceipt"
+        "400":
+          description: Invalid checkout payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    ImpactMetrics:
+      type: object
+      required:
+        - campaignsRescued
+        - dollarsUnlocked
+        - activeSquadSeatsClaimed
+        - totalNearGoalCount
+        - rescuePoolBalance
+      properties:
+        campaignsRescued:
+          type: integer
+        dollarsUnlocked:
+          type: number
+        activeSquadSeatsClaimed:
+          type: integer
+        totalNearGoalCount:
+          type: integer
+        rescuePoolBalance:
+          type: number
+
+    CampaignSummary:
+      type: object
+      required:
+        - id
+        - slug
+        - title
+        - location
+        - organizer
+        - category
+        - summary
+        - goalAmount
+        - raisedAmount
+        - remainingAmount
+        - percentFunded
+        - deadlineIso
+        - hoursRemaining
+        - isAllOrNothing
+        - isZakatVerified
+        - zakatCategory
+        - seatPrice
+        - totalSeats
+        - claimedSeatsCount
+        - openSeatsCount
+        - status
+        - sourceMode
+        - externalUrl
+        - rescuedAt
+        - imageCategory
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        location:
+          type: string
+        organizer:
+          type: string
+        category:
+          type: string
+        summary:
+          type: string
+        goalAmount:
+          type: number
+        raisedAmount:
+          type: number
+        remainingAmount:
+          type: number
+        percentFunded:
+          type: number
+        deadlineIso:
+          type: string
+        hoursRemaining:
+          type: number
+        isAllOrNothing:
+          type: boolean
+        isZakatVerified:
+          type: boolean
+        zakatCategory:
+          type: ["string", "null"]
+        seatPrice:
+          type: number
+        totalSeats:
+          type: integer
+        claimedSeatsCount:
+          type: integer
+        openSeatsCount:
+          type: integer
+        status:
+          type: string
+          enum: [active, rescued]
+        sourceMode:
+          type: string
+          enum: [live, demo]
+        externalUrl:
+          type: ["string", "null"]
+        rescuedAt:
+          type: ["string", "null"]
+        imageCategory:
+          type: string
+          enum: [water, iftar, orphan, medical, general]
+
+    RescueRadarResponse:
+      type: object
+      required:
+        - mode
+        - modeBanner
+        - launchgoodConfigured
+        - paygoodConfigured
+        - qafConfigured
+        - impact
+        - campaigns
+      properties:
+        mode:
+          type: string
+          enum: [live, demo]
+        modeBanner:
+          type: string
+        launchgoodConfigured:
+          type: boolean
+        paygoodConfigured:
+          type: boolean
+        qafConfigured:
+          type: boolean
+        impact:
+          $ref: "#/components/schemas/ImpactMetrics"
+        campaigns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CampaignSummary"
+
+    SquadSeat:
+      type: object
+      required:
+        - seatNumber
+        - status
+        - donorName
+        - donorInitials
+        - isAnonymous
+        - amount
+        - duaMessage
+        - claimedAt
+        - claimType
+      properties:
+        seatNumber:
+          type: integer
+        status:
+          type: string
+          enum: [open, claimed]
+        donorName:
+          type: ["string", "null"]
+        donorInitials:
+          type: ["string", "null"]
+        isAnonymous:
+          type: boolean
+        amount:
+          type: number
+        duaMessage:
+          type: ["string", "null"]
+        claimedAt:
+          type: ["string", "null"]
+        claimType:
+          type: ["string", "null"]
+          enum: [squad_seat, solo_finisher, self_reported, seed, null]
+
+    RescueActivity:
+      type: object
+      required:
+        - id
+        - donorDisplayName
+        - donorInitials
+        - isAnonymous
+        - amount
+        - seatsCount
+        - duaMessage
+        - claimType
+        - sourceLabel
+        - createdAt
+      properties:
+        id:
+          type: string
+        donorDisplayName:
+          type: string
+        donorInitials:
+          type: string
+        isAnonymous:
+          type: boolean
+        amount:
+          type: ["number", "null"]
+        seatsCount:
+          type: integer
+        duaMessage:
+          type: ["string", "null"]
+        claimType:
+          type: string
+          enum: [squad_seat, solo_finisher, self_reported, seed, launchgood_donor]
+        sourceLabel:
+          type: string
+        createdAt:
+          type: string
+
+    PayGoodReceipt:
+      type: object
+      required:
+        - transactionId
+        - campaignId
+        - campaignTitle
+        - donorDisplayName
+        - amount
+        - seatsClaimed
+        - givingTag
+        - paymentProvider
+        - paymentMode
+        - status
+        - timestampIso
+        - cardLast4
+      properties:
+        transactionId:
+          type: string
+        campaignId:
+          type: string
+        campaignTitle:
+          type: string
+        donorDisplayName:
+          type: string
+        amount:
+          type: number
+        seatsClaimed:
+          type: integer
+        givingTag:
+          type: string
+          enum: [Zakat-Verified, Sadaqah, Rescue Pool]
+        paymentProvider:
+          type: string
+        paymentMode:
+          type: string
+          enum: [paygood_sandbox_api, paygood_sandbox_modal, self_reported_launchgood]
+        status:
+          type: string
+          enum: [verified, self_reported]
+        timestampIso:
+          type: string
+        cardLast4:
+          type: ["string", "null"]
+
+    CampaignDetail:
+      type: object
+      required:
+        - campaign
+        - seats
+        - activities
+        - latestReceipt
+        - mode
+        - launchgoodConfigured
+        - paygoodConfigured
+        - qafConfigured
+      properties:
+        campaign:
+          $ref: "#/components/schemas/CampaignSummary"
+        seats:
+          type: array
+          items:
+            $ref: "#/components/schemas/SquadSeat"
+        activities:
+          type: array
+          items:
+            $ref: "#/components/schemas/RescueActivity"
+        latestReceipt:
+          oneOf:
+            - $ref: "#/components/schemas/PayGoodReceipt"
+            - type: "null"
+        mode:
+          type: string
+          enum: [live, demo]
+        launchgoodConfigured:
+          type: boolean
+        paygoodConfigured:
+          type: boolean
+        qafConfigured:
+          type: boolean
+
+    ClaimSeatsInput:
+      type: object
+      required:
+        - seatNumbers
+      properties:
+        seatNumbers:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: integer
+        donorName:
+          type: string
+        isAnonymous:
+          type: boolean
+        duaMessage:
+          type: ["string", "null"]
+        paymentMethod:
+          type: string
+          enum: [paygood_sandbox, self_reported_launchgood]
+        cardLast4:
+          type: ["string", "null"]
+
+    SoloFinishInput:
+      type: object
+      properties:
+        donorName:
+          type: string
+        isAnonymous:
+          type: boolean
+        duaMessage:
+          type: ["string", "null"]
+        paymentMethod:
+          type: string
+          enum: [paygood_sandbox, self_reported_launchgood]
+        cardLast4:
+          type: ["string", "null"]
+
+    ClaimResult:
+      type: object
+      required:
+        - campaignDetail
+        - receipt
+        - rescued
+      properties:
+        campaignDetail:
+          $ref: "#/components/schemas/CampaignDetail"
+        receipt:
+          $ref: "#/components/schemas/PayGoodReceipt"
+        rescued:
+          type: boolean
+
+    ZakatCitation:
+      type: object
+      required:
+        - bookTitle
+        - author
+        - volume
+        - page
+        - excerpt
+        - madhhab
+        - isLiveCitation
+        - passageUrl
+      properties:
+        bookTitle:
+          type: string
+        author:
+          type: string
+        volume:
+          type: ["string", "null"]
+        page:
+          type: ["string", "null"]
+        excerpt:
+          type: string
+        madhhab:
+          type: string
+        isLiveCitation:
+          type: boolean
+        passageUrl:
+          type: ["string", "null"]
+
+    ZakatProofResponse:
+      type: object
+      required:
+        - campaignId
+        - campaignTitle
+        - isZakatVerified
+        - asnafCategory
+        - sourceMode
+        - disclaimerBanner
+        - rulingSummary
+        - citations
+      properties:
+        campaignId:
+          type: string
+        campaignTitle:
+          type: string
+        isZakatVerified:
+          type: boolean
+        asnafCategory:
+          type: string
+        sourceMode:
+          type: string
+          enum: [qaf_live, illustrative_fallback]
+        disclaimerBanner:
+          type: string
+        rulingSummary:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ZakatCitation"
+
+    JudgeDemoActionInput:
+      type: object
+      required:
+        - action
+      properties:
+        action:
+          type: string
+          enum: [add_friend_claim, fill_to_95, reset_campaign]
+
+    SquadFinisherSummary:
+      type: object
+      required:
+        - totalFinishers
+        - finisherNames
+        - totalSeatsClosed
+        - unlockedAmount
+        - rescueDurationLabel
+        - shareText
+      properties:
+        totalFinishers:
+          type: integer
+        finisherNames:
+          type: array
+          items:
+            type: string
+        totalSeatsClosed:
+          type: integer
+        unlockedAmount:
+          type: number
+        rescueDurationLabel:
+          type: string
+        shareText:
+          type: string
+
+    RescuedCelebrationData:
+      type: object
+      required:
+        - campaign
+        - receipt
+        - squadFinisherSummary
+      properties:
+        campaign:
+          $ref: "#/components/schemas/CampaignSummary"
+        receipt:
+          $ref: "#/components/schemas/PayGoodReceipt"
+        squadFinisherSummary:
+          $ref: "#/components/schemas/SquadFinisherSummary"
+
+    RescuePoolSponsorInput:
+      type: object
+      required:
+        - amount
+      properties:
+        amount:
+          type: number
+          minimum: 1
+        donorName:
+          type: string
+        isAnonymous:
+          type: boolean
+        cardLast4:
+          type: ["string", "null"]
+
+    PayGoodCheckoutInput:
+      type: object
+      required:
+        - amount
+        - campaignId
+      properties:
+        amount:
+          type: number
+          minimum: 1
+        campaignId:
+          type: string
+        campaignTitle:
+          type: string
+        donorName:
+          type: string
+        isAnonymous:
+          type: boolean
+        seatsClaimed:
+          type: integer
+          minimum: 1
+        givingTag:
+          type: string
+          enum: [Zakat-Verified, Sadaqah, Rescue Pool]
+        cardLast4:
+          type: ["string", "null"]

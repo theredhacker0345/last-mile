@@ -1,0 +1,22 @@
+# Last Mile
+
+> Last Mile is a Ramadan campaign rescue platform that helps supporters find near-goal All-or-Nothing campaigns and coordinate contributions toward the remaining funding gap. Supporters can claim squad seats or use a Solo Finisher option; the Rescue Radar makes campaign progress, deadlines, and available rescue paths visible.
+
+## Key facts
+
+- Last Mile focuses on near-goal Ramadan fundraising campaigns with an All-or-Nothing funding target.
+- The Rescue Radar lists campaigns and shows funding progress, remaining amount, urgency, and available squad seats.
+- Supporters can claim available seats together or choose the Solo Finisher route to cover the remaining amount.
+- Campaign-level Zakat eligibility information may include Qaf references. It is presented as evidence for review, not as an individual religious ruling; fallback data is labeled.
+- The PayGood Rescue Pool is intended to cover final gaps. The app states that funds are released to a campaign only after it crosses 100% of its goal.
+- Payment behavior depends on the application's demo or live mode.
+
+## Routes
+
+- `https://Last-mile-Buildathon.replit.app/` — Rescue Radar, the campaign discovery and monitoring page.
+- `https://Last-mile-Buildathon.replit.app/rescue/{campaign-id}` — campaign-specific rescue room with progress, squad seats, and rescue options.
+- `https://Last-mile-Buildathon.replit.app/rescue/{campaign-id}/rescued` — campaign rescue receipt and outcome page.
+- `https://Last-mile-Buildathon.replit.app/privacy` — Privacy Policy.
+- `https://Last-mile-Buildathon.replit.app/terms` — Terms of Use.
+- `https://Last-mile-Buildathon.replit.app/disclaimer` — Zakat, Sandbox, and Affiliation Disclaimers.
+- `https://Last-mile-Buildathon.replit.app/accessibility` — Accessibility Statement.

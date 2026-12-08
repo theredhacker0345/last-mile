@@ -1,18 +1,22 @@
 <div align="center">
 
+<img src="docs/logo.svg" alt="Last Mile logo" width="84" height="84" />
+
 # Last Mile
 
 ### The Ramadan Rescue Desk for All-or-Nothing campaigns
 
 **All-or-Nothing campaigns fail silently. Last Mile makes the final gap visible, and winnable.**
 
-[Live app](https://Last-mile-Buildathon.replit.app) · [How it works](#how-it-works) · [Sponsor APIs](#sponsor-api-integrations) · [Run locally](#getting-started) · [API reference](#api-reference)
+[Live app](https://Last-mile-Buildathon.replit.app) · [Buildathon 2026](https://portal.buildgood.dev/ramadan-buildathon-2026) · [How it works](#how-it-works) · [Sponsor APIs](#sponsor-api-integrations) · [Run locally](#getting-started) · [API reference](#api-reference)
 
-Built for the **BuildGood Ramadan Global Buildathon**, Social Good track.
+Built for the **[BuildGood Ramadan Buildathon 2026](https://portal.buildgood.dev/ramadan-buildathon-2026)**, Social Good track.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-174f3b) ![React](https://img.shields.io/badge/React-19-174f3b) ![Express](https://img.shields.io/badge/Express-5-174f3b) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Drizzle-174f3b) ![License](https://img.shields.io/badge/license-MIT-c98a1d)
 
-![Rescue Radar](docs/screenshots/rescue-radar.jpg)
+<br />
+
+![Last Mile Rescue Loop Animation](docs/last-mile-animation.svg)
 
 </div>
 
@@ -33,6 +37,8 @@ Last Mile is a rescue desk that does three things:
 3. **Builds trust.** Every Zakat-eligible campaign links to a **Zakat Eligibility Proof** drawn from classical fiqh texts, and every payment produces a verifiable receipt.
 
 When the bar crosses 100%, the funds unlock and the campaign gets a shareable **Rescued** certificate.
+
+![Rescue Radar](docs/screenshots/rescue-radar.jpg)
 
 ![Rescue Room](docs/screenshots/rescue-room.jpg)
 

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="Last Mile Rescue Loop Animation: closing a 90.5% All-or-Nothing campaign to 100% unlocked via squad seats">
+  <defs>
+    <linearGradient id="bg-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf8f1"/>
+      <stop offset="100%" stop-color="#f3ece0"/>
+    </linearGradient>
+    <linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#154735"/>
+      <stop offset="100%" stop-color="#0b291e"/>
+    </linearGradient>
+    <linearGradient id="gold-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#174f3b"/>
+      <stop offset="78%" stop-color="#1d654b"/>
+      <stop offset="100%" stop-color="#c98a1d"/>
+    </linearGradient>
+    <linearGradient id="gold-pill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eab959"/>
+      <stop offset="100%" stop-color="#c68619"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f3326" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="920" height="340" rx="20" fill="url(#bg-paper)" stroke="#dfd5c3" stroke-width="1.5"/>
+
+  <!-- Subtle architectural arch watermark -->
+  <g opacity="0.08" stroke="#174f3b" fill="none" stroke-width="1.5">
+    <path d="M740 335V145a95 95 0 0 1 190 0v190"/>
+    <path d="M770 335V148a65 65 0 0 1 130 0v187"/>
+  </g>
+
+  <!-- Header Strip -->
+  <g transform="translate(36, 26)">
+    <rect x="0" y="0" width="28" height="28" rx="7" fill="url(#lacquer)"/>
+    <path d="M8 22V13a6 6 0 0 1 12 0v9" fill="none" stroke="#eab959" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="38" y="13" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#10251d">Last Mile</text>
+    <text x="38" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" letter-spacing="1.6" fill="#5e6b64">RAMADAN RESCUE DESK · LIVE LOOP</text>
+
+    <!-- Pulsing status pill -->
+    <g transform="translate(686, 2)">
+      <rect x="0" y="0" width="162" height="24" rx="12" fill="#edf4f0" stroke="#174f3b" stroke-opacity="0.25"/>
+      <circle cx="14" cy="12" r="3.5" fill="#174f3b">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="25" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="#174f3b">RESCUE RADAR ACTIVE</text>
+    </g>
+  </g>
+
+  <!-- Main Dossier Card -->
+  <g transform="translate(36, 72)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="848" height="236" rx="16" fill="#fffdf9" stroke="#dfd5c3" stroke-width="1.2"/>
+    <rect x="0" y="0" width="5" height="236" rx="2.5" fill="#174f3b"/>
+
+    <!-- Campaign Title & Badges -->
+    <g transform="translate(28, 26)">
+      <!-- State badge: switches from AT RISK to 100% RESCUED -->
+      <g>
+        <rect x="0" y="0" width="186" height="24" rx="12" fill="url(#gold-pill)">
+          <animate attributeName="opacity" values="1;1;1;0;0;1" keyTimes="0;0.58;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="14" y="15.5" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#2b1b05">
+          All-or-Nothing · Final Gap $380
+          <animate attributeName="opacity" values="1;1;1;0;0;1" keyTimes="0;0.58;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </text>
+      </g>
+      <g>
+        <rect x="0" y="0" width="196" height="24" rx="12" fill="#174f3b" opacity="0">
+          <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;0.58;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="14" y="15.5" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#fbf8f1" opacity="0">
+          100% RESCUED · FUNDS UNLOCKED
+          <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;0.58;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </text>
+      </g>
+
+      <!-- Zakat pill -->
+      <rect x="208" y="0" width="132" height="24" rx="12" fill="#ebf4ef" stroke="#174f3b" stroke-opacity="0.25"/>
+      <text x="220" y="15.5" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#174f3b">Zakat-Verified · Qaf</text>
+
+      <text x="0" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#10251d">Clean Solar Water Well — Thar Desert</text>
+      <text x="0" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#52615a">Stuck at 90.5% with 13 hours left. Last Mile splits the $380 gap into squad seats.</text>
+    </g>
+
+    <!-- Progress Rail -->
+    <g transform="translate(28, 118)">
+      <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2" fill="#5e6b64">FUNDING PROGRESS</text>
+      <text x="536" y="0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#9a640f">100% UNLOCK</text>
+
+      <rect x="0" y="10" width="536" height="14" rx="7" fill="#ebe3d5"/>
+      <rect x="0" y="10" width="485" height="14" rx="7" fill="url(#gold-bar)">
+        <animate attributeName="width" values="485;485;498;511;524;536;536;485" keyTimes="0;0.14;0.28;0.42;0.54;0.66;0.94;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Unlock marker line -->
+      <line x1="536" y1="6" x2="536" y2="28" stroke="#c98a1d" stroke-width="2" stroke-linecap="round"/>
+
+      <text x="0" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#10251d">Goal: $4,000</text>
+      <text x="536" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#174f3b">
+        <tspan opacity="1">90.5% → 100%<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/></tspan>
+      </text>
+      <text x="536" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#174f3b" opacity="0">
+        100.0% UNLOCKED
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+    </g>
+
+    <!-- Squad Seat Grid (Bottom Left) -->
+    <g transform="translate(28, 178)">
+      <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.2" fill="#5e6b64">FINAL SQUAD SEATS ($20 EACH)</text>
+      <!-- 6 seats: 2 already claimed, 4 animate from open cream -> gold -> emerald claimed -->
+      <g transform="translate(0, 10)">
+        <!-- Seat 1 (already claimed) -->
+        <rect x="0" y="0" width="82" height="32" rx="8" fill="#174f3b"/>
+        <text x="41" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#fbf8f1">Amina · $20</text>
+
+        <!-- Seat 2 (already claimed) -->
+        <rect x="90" y="0" width="82" height="32" rx="8" fill="#174f3b"/>
+        <text x="131" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#fbf8f1">Tariq · $20</text>
+
+        <!-- Seat 3 (claims at 0.20) -->
+        <rect x="180" y="0" width="82" height="32" rx="8" fill="#f7f1e5" stroke="#d9ccb6">
+          <animate attributeName="fill" values="#f7f1e5;#f7f1e5;#eab959;#174f3b;#174f3b;#f7f1e5" keyTimes="0;0.14;0.20;0.28;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="221" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#10251d">
+          Zainab · $20
+          <animate attributeName="fill" values="#5e6b64;#5e6b64;#2b1b05;#fbf8f1;#fbf8f1;#5e6b64" keyTimes="0;0.14;0.20;0.28;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </text>
+
+        <!-- Seat 4 (claims at 0.34) -->
+        <rect x="270" y="0" width="82" height="32" rx="8" fill="#f7f1e5" stroke="#d9ccb6">
+          <animate attributeName="fill" values="#f7f1e5;#f7f1e5;#eab959;#174f3b;#174f3b;#f7f1e5" keyTimes="0;0.28;0.34;0.42;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="311" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#5e6b64">
+          Omar · $20
+          <animate attributeName="fill" values="#5e6b64;#5e6b64;#2b1b05;#fbf8f1;#fbf8f1;#5e6b64" keyTimes="0;0.28;0.34;0.42;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </text>
+
+        <!-- Seat 5 (claims at 0.46) -->
+        <rect x="360" y="0" width="82" height="32" rx="8" fill="#f7f1e5" stroke="#d9ccb6">
+          <animate attributeName="fill" values="#f7f1e5;#f7f1e5;#eab959;#174f3b;#174f3b;#f7f1e5" keyTimes="0;0.42;0.48;0.54;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="401" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#5e6b64">
+          Anon · $20
+          <animate attributeName="fill" values="#5e6b64;#5e6b64;#2b1b05;#fbf8f1;#fbf8f1;#5e6b64" keyTimes="0;0.42;0.48;0.54;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </text>
+
+        <!-- Seat 6 (Solo Finisher closes at 0.60) -->
+        <rect x="450" y="0" width="86" height="32" rx="8" fill="#f7f1e5" stroke="#c98a1d">
+          <animate attributeName="fill" values="#f7f1e5;#f7f1e5;#eab959;#c98a1d;#c98a1d;#f7f1e5" keyTimes="0;0.54;0.60;0.66;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="493" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#9a640f">
+          FINISH · 100%
+          <animate attributeName="fill" values="#9a640f;#9a640f;#2b1b05;#fbf8f1;#fbf8f1;#9a640f" keyTimes="0;0.54;0.60;0.66;0.94;1" dur="8s" repeatCount="indefinite"/>
+        </text>
+      </g>
+    </g>
+
+    <!-- Right Lacquer Panel: Receipt / Countdown -->
+    <g transform="translate(596, 20)">
+      <rect x="0" y="0" width="232" height="196" rx="14" fill="url(#lacquer)" stroke="#c98a1d" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.4" fill="#d9c69e">RESCUE STATUS</text>
+
+      <!-- Before 100% -->
+      <g>
+        <text x="20" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="700" fill="#f5d285">$380</text>
+        <text x="20" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#d7e4de">Remaining to unlock $4,000</text>
+        <rect x="20" y="114" width="192" height="1" fill="#f5d285" opacity="0.22"/>
+        <text x="20" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#d9c69e">19 seats × $20 closes it</text>
+        <text x="20" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#d9c69e">PayGood · Qaf · LaunchGood</text>
+        <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- After 100% -->
+      <g opacity="0">
+        <text x="20" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" font-weight="700" fill="#f5d285">$4,000</text>
+        <text x="20" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#fbf8f1">Unlocked · Zero pledges lost</text>
+        <rect x="20" y="114" width="192" height="1" fill="#f5d285" opacity="0.35"/>
+        <text x="20" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#f5d285">RECEIPT · PG-SBX-VERIFIED</text>
+        <text x="20" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#d7e4de">"May this well bring barakah."</text>
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.64;0.68;0.94;1" dur="8s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+</svg>

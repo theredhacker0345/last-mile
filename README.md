@@ -16,9 +16,14 @@ Built for the **[BuildGood Ramadan Buildathon 2026](https://portal.buildgood.dev
 
 <br />
 
-![Last Mile Rescue Loop Animation](docs/last-mile-animation.svg)
+### Watch Last Mile in action
 
-*Live rescue loop: a campaign stalled at 90.5% ($380 gap) splits into $20 squad seats and crosses 100% Unlocked with a verified PayGood receipt.*
+<video controls playsinline preload="metadata" width="100%">
+  <source src="https://raw.githubusercontent.com/theredhacker0345/last-mile/main/docs/last-mile-explainer.mp4" type="video/mp4" />
+  Your browser does not support embedded video. <a href="https://raw.githubusercontent.com/theredhacker0345/last-mile/main/docs/last-mile-explainer.mp4">Watch the Last Mile overview</a>.
+</video>
+
+*A 10-second overview of how Last Mile turns a campaign's final funding gap into a community rescue.*
 
 </div>
 
